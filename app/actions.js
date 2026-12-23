@@ -106,30 +106,18 @@ export async function getProducts() {
     const supabase = await createClient();
     const { data, error } = await supabase
       .from("products")
-      .select("*")
+      .select("*, history:price_history(price, currency, checked_at)")
       .order("created_at", { ascending: false });
 
     if (error) throw error;
-    return data || [];
+    return (data || []).map((item) => ({
+      ...item,
+      history: item.history
+        .filter((h) => h.currency === item.currency)
+        .sort((a, b) => Date.parse(a.checked_at) - Date.parse(b.checked_at)),
+    }));
   } catch (error) {
     console.error("Get products error:", error);
-    return [];
-  }
-}
-
-export async function getPriceHistory(productId) {
-  try {
-    const supabase = await createClient();
-    const { data, error } = await supabase
-      .from("price_history")
-      .select("*")
-      .eq("product_id", productId)
-      .order("checked_at", { ascending: true });
-
-    if (error) throw error;
-    return data || [];
-  } catch (error) {
-    console.error("Get price history error:", error);
     return [];
   }
 }

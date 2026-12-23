@@ -26,7 +26,7 @@ export default function AuthButton({ user }) {
         onClick={() => setShowAuthModal(true)}
         variant="default"
         size="sm"
-        className="bg-orange-500 hover:bg-orange-600 gap-2"
+        className="bg-blue-600 hover:bg-blue-700 hover:text-white gap-2"
       >
         <LogIn className="w-4 h-4" />
         Sign In
@@ -39,3 +39,4 @@ export default function AuthButton({ user }) {
     </>
   );
 }
+

@@ -109,12 +109,14 @@ export async function POST(request) {
     });
   } catch (error) {
     console.error("Cron job error:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: "Price check failed" }, { status: 500 });
   }
 }
 
-export async function GET() {
+export async function GET(request) {
+  if(request.headers.has("authorization")) return POST(request);
   return NextResponse.json({
     message: "Price check endpoint is working. Use POST to trigger.",
   });
 }
+
