@@ -1,5 +1,7 @@
 # Pricewake
 
+[Open the live watchlist](https://pricewake.vercel.app) · [Source on GitHub](https://github.com/Arush0812/pricewake)
+
 Pricewake is a product watchlist for comparing the latest price with the previous observation. Select a product to see its history, recorded low and high, then filter the list to price drops or increases.
 
 ![Pricewake dashboard with illustrative prices](docs/after-1440.png)
@@ -39,7 +41,7 @@ New products use a rotating 3D display with the supplied or extracted image. Whe
 
 Local mode needs no variables. For cloud mode follow the [step-by-step setup guide](docs/SETUP.md) and use [.env.example](.env.example). The Supabase URL and public key switch on cloud mode. The service key, Firecrawl key, Resend key, sender, cron secret and application URL configure backend services. Keep secret values in .env.local or in the host's environment settings.
 
-The intended host is Vercel. The project includes a daily schedule and a Webpack production build for Windows compatibility. [Public source repository](https://github.com/Arush0812/pricewake).
+Pricewake runs on Vercel. The project includes a daily schedule and a Webpack production build for Windows compatibility.
 
 ## Verification
 

@@ -6,5 +6,5 @@ docs
 tests
 test-results*
 *.log
-supabase
+/supabase/migrations
 AGENTS.md

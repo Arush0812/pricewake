@@ -44,3 +44,5 @@ next-env.d.ts
 *.log
 /test-results/
 /test-results-*.png
+.vercel
+.env*

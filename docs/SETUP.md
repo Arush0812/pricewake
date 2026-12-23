@@ -28,8 +28,8 @@ The local watchlist works without accounts. It uses the current browser and orig
 
 ## 5. Release checklist
 
-After review and authorization, deploy the project root as Next.js on Vercel. Set all eight variables in the project environment before building. Use a fresh production CRON_SECRET and the production origin for NEXT_PUBLIC_APP_URL. Register the new origin and app callback in Google and Supabase as above. Rebuild after changing public values.
+The deployed site is [Pricewake](https://pricewake.vercel.app). Use https://pricewake.vercel.app as the production Site URL and https://pricewake.vercel.app/auth/callback in the Supabase redirect allowlist. The Google redirect URI still points to Supabase. Set all eight variables in the project environment before building. Use a fresh production CRON_SECRET and the production origin for NEXT_PUBLIC_APP_URL. Register the new origin and app callback in Google and Supabase as above. Rebuild after changing public values.
 
 [Scheduled requests](https://vercel.com/docs/cron-jobs/manage-cron-jobs) use the bearer secret for the daily GET configured in vercel.json at 04:00 UTC. An unauthenticated GET is only a status check. Inspect invocation logs and verify a successful check with a real test item. Review timeouts and credit usage before expanding the list. Avoid a second scheduler.
 
-Confirm email verification under [GitHub email settings](https://github.com/settings/emails) for Arush0812. Check the original license notice before public redistribution. Verify production auth, history, notification delivery, deletion and repository commit attribution before adding public links.
+For automatic deploys, link the GitHub account in Vercel login connections, then connect Arush0812/pricewake under Project Settings → Git. Direct CLI deployments also work. Verify production authentication, history, notification delivery and deletion after enabling cloud mode.
