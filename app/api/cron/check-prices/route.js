@@ -114,9 +114,8 @@ export async function POST(request) {
 }
 
 export async function GET(request) {
-  if(request.headers.has("authorization")) return POST(request);
+  if (request.headers.has("authorization")) return POST(request);
   return NextResponse.json({
     message: "Price check endpoint is working. Use POST to trigger.",
   });
 }
-

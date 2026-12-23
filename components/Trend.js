@@ -16,7 +16,12 @@ export default function Trend({ item }) {
       role="img"
       aria-label={"Price history for " + item.name}
     >
-      <ResponsiveContainer width="100%" height="100%" minWidth={0} initialDimension={{width:300,height:126}}>
+      <ResponsiveContainer
+        width="100%"
+        height="100%"
+        minWidth={0}
+        initialDimension={{ width: 300, height: 126 }}
+      >
         <AreaChart
           data={item.history}
           margin={{ top: 9, right: 22, bottom: 0, left: 22 }}
@@ -71,4 +76,3 @@ export default function Trend({ item }) {
     </div>
   );
 }
-

@@ -7,8 +7,9 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
-    "test": "node tests/database.mjs",
-    "test:browser": "node tests/browser.mjs"
+    "test": "node tests/watch.mjs && node tests/database.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "typecheck": "tsc --noEmit --allowJs --checkJs --skipLibCheck --target es2022 --moduleResolution bundler --module esnext --types node lib/watch.mjs lib/firecrawl.js"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.15",
@@ -30,11 +31,13 @@
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.4",
     "@tailwindcss/postcss": "^4",
+    "@types/node": "^22.20.8",
     "eslint": "^9",
     "eslint-config-next": "^16.5.3",
     "playwright": "^1.66.1",
     "prettier": "^3.10.3",
     "tailwindcss": "^4",
-    "tw-animate-css": "^1.4.0"
+    "tw-animate-css": "^1.4.0",
+    "typescript": "^6.0.3"
   }
 }
