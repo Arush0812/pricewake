@@ -4,7 +4,7 @@ Pricewake is a product watchlist for comparing the latest price with the previou
 
 ![Pricewake dashboard with illustrative prices](docs/after-1440.png)
 
-[Mobile](docs/after-390.png) · [Tablet](docs/after-768.png) · [Add a product](docs/form-390.png) · [Original interface](docs/before-1440.png)
+[Dark mode](docs/dark-1440.png) · [Mobile](docs/after-390.png) · [Dark mobile](docs/dark-390.png) · [Tablet](docs/after-768.png) · [Add a product](docs/form-390.png) · [Original interface](docs/before-1440.png)
 
 ## Run locally on Windows
 
@@ -17,6 +17,8 @@ npm.cmd run dev -- --hostname 127.0.0.1
 
 Open [the local dashboard](http://127.0.0.1:3000). To use Codex directly, open the folder containing package.json and ask Codex to start Pricewake on loopback.
 
+Use the moon or sun in the header to change themes. The initial theme follows your device. Your choice is remembered on this browser. Hover over a product in the history panel to turn it.
+
 1. Select a sample product to change the chart. Samples are fictional.
 2. Choose **Add product**, enter a product URL, name, currency and price, and save. Your own list replaces the samples.
 3. Select the pencil and record a new price. Reload the page to verify persistence.
@@ -28,6 +30,10 @@ Open [the local dashboard](http://127.0.0.1:3000). To use Codex directly, open t
 - **Local mode** reads a browser-specific list from localStorage with React's useSyncExternalStore. Manual observations work without accounts. Clearing site data deletes the list.
 - **Cloud mode** uses Google via Supabase Auth. The proxy refreshes sessions. Server actions use the signed-in client to query Postgres. The unique user and URL pair supports updates. Row-level security isolates accounts. A database trigger saves observations in the same transaction as price changes.
 - **Extraction and alerts** use Firecrawl structured output and Resend. The scheduled route checks a bearer secret before using server credentials. It rejects currency mismatches and uses the previous update timestamp to avoid overwriting a concurrent edit. Email delivery is best effort. The current sequential loop suits a small watchlist and needs batching and retries for larger deployments.
+
+## Product visuals
+
+The sample headphones, watch, camera and generic parcel are original Three.js models. The browser loads the renderer asynchronously and draws only while the view changes. With reduced motion enabled or WebGL unavailable, the dashboard keeps the matching still image. Run `node tests/render-models.mjs` with local mode running to check interaction in Chrome. Add `--save` to regenerate the stills.
 
 ## Configuration and deployment
 

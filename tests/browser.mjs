@@ -4,6 +4,7 @@ const browser = await chromium.launch({ channel: "chrome" });
 try {
   for (const width of [1440, 390, 768]) {
     const page = await browser.newPage({
+      colorScheme: "light",
       reducedMotion: "reduce",
       viewport: { width, height: width === 390 ? 844 : 960 },
     });
@@ -45,6 +46,14 @@ try {
         animations: "disabled",
         caret: "initial",
       });
+    await click("Use dark mode");
+    await page.reload();
+    await page
+      .locator("html.dark .recharts-area-curve")
+      .waitFor({ timeout: 6500 });
+    await page.waitForLoadState("networkidle");
+    await snap("dark");
+    await checkWidth();
     await click("Increased");
     assert.equal(await page.locator("article").count(), 1);
     await click("All (3)");
@@ -52,6 +61,7 @@ try {
     assert.match(await page.locator(".insight").innerText(), /Instant Camera/);
     await page.getByRole("searchbox").fill("missing");
     await click("Clear filters");
+    await click("Use light mode");
     await click("How it works");
     await page.keyboard.press("Escape");
     await click("Add product");
