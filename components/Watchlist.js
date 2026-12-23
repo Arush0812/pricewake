@@ -1,5 +1,7 @@
 "use client";
 import { useState, useSyncExternalStore } from "react";
+import ThemeSwitch from "./ThemeSwitch";
+import ProductScene from "./ProductScene";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import {
@@ -12,9 +14,6 @@ import {
   Trash2,
   ExternalLink,
   PenLine,
-  Headphones,
-  Watch,
-  Camera,
   Package,
   ChartSpline,
   Info,
@@ -121,7 +120,8 @@ export default function Watchlist({ cloud, signedIn, products }) {
             Pricewake
           </Link>
           <div className="row tools">
-            <button onClick={() => dialog("help")}>
+            <ThemeSwitch />
+            <button className="help" onClick={() => dialog("help")}>
               <Info size={17} />
               How it works
             </button>
@@ -155,6 +155,7 @@ export default function Watchlist({ cloud, signedIn, products }) {
         </div>
         {focus && (
           <section className="insight">
+            <ProductScene model={focus.icon || "parcel"} />
             <div className="summary">
               <div className="eyebrow">
                 <ChartSpline size={18} /> Price history{" "}
@@ -220,10 +221,6 @@ export default function Watchlist({ cloud, signedIn, products }) {
         ) : visible.length ? (
           <div className="tiles">
             {visible.map((item) => {
-              const Icon =
-                { camera: Camera, watch: Watch, headphones: Headphones }[
-                  item.icon
-                ] || Package;
               return (
                 <article
                   key={item.id}
@@ -240,15 +237,17 @@ export default function Watchlist({ cloud, signedIn, products }) {
                     aria-pressed={focus === item}
                   >
                     <span className={"art " + (item.icon || "")}>
-                      {item.image_url ? (
+                      {item.image_url || item.icon ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
-                          src={item.image_url}
+                          src={
+                            item.image_url || "/models/" + item.icon + ".png"
+                          }
                           referrerPolicy="no-referrer"
                           alt=""
                         />
                       ) : (
-                        <Icon size={30} />
+                        <Package size={30} />
                       )}
                     </span>
                     <span className="title">

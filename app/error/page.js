@@ -3,8 +3,8 @@ import Link from "next/link";
 export default function ErrorPage() {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-4">
-      <div className="bg-white rounded-lg shadow-lg p-8 max-w-md w-full text-center">
-        <h1 className="text-2xl font-bold text-red-600 mb-4">
+      <div className="auth-error bg-white rounded-lg shadow-lg p-8 max-w-md w-full text-center">
+        <h1 className="text-2xl font-bold text-red-600 dark:text-red-300 mb-4">
           Sign-in failed
         </h1>
         <p className="text-gray-600 mb-6">
@@ -20,4 +20,3 @@ export default function ErrorPage() {
     </div>
   );
 }
-
