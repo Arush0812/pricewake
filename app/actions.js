@@ -1,12 +1,17 @@
 "use server";
 
 import { createClient } from "@/utils/supabase/server";
-import { scrapeProduct } from "@/lib/firecrawl";
+import { scrapeProduct, productUrl } from "@/lib/firecrawl";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 export async function addProduct(formData) {
-  const url = formData.get("url");
+  let url;
+  try {
+    url = productUrl(formData.get("url"));
+  } catch {
+    return { error: "Enter a public product URL." };
+  }
 
   if (!url) {
     return { error: "URL is required" };
@@ -39,7 +44,7 @@ export async function addProduct(formData) {
       .select("id, current_price")
       .eq("user_id", user.id)
       .eq("url", url)
-      .single();
+      .maybeSingle();
 
     const isUpdate = !!existingProduct;
 
@@ -59,24 +64,12 @@ export async function addProduct(formData) {
         {
           onConflict: "user_id,url", // Unique constraint on user_id + url
           ignoreDuplicates: false, // Always update if exists
-        }
+        },
       )
       .select()
-      .single();
+      .maybeSingle();
 
     if (error) throw error;
-
-    // Add to price history if it's a new product OR price changed
-    const shouldAddHistory =
-      !isUpdate || existingProduct.current_price !== newPrice;
-
-    if (shouldAddHistory) {
-      await supabase.from("price_history").insert({
-        product_id: product.id,
-        price: newPrice,
-        currency: currency,
-      });
-    }
 
     revalidatePath("/");
     return {
@@ -86,9 +79,8 @@ export async function addProduct(formData) {
         ? "Product updated with latest price!"
         : "Product added successfully!",
     };
-  } catch (error) {
-    console.error("Add product error:", error);
-    return { error: error.message || "Failed to add product" };
+  } catch {
+    return { error: "Could not track this page. Check the URL and try again." };
   }
 }
 

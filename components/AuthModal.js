@@ -11,12 +11,12 @@ import {
 import { Button } from "@/components/ui/button";
 
 export default function AuthModal({ isOpen, onClose }) {
-  const supabase = createClient();
+  
 
   const handleGoogleLogin = async () => {
     const { origin } = window.location;
 
-    await supabase.auth.signInWithOAuth({
+    await createClient().auth.signInWithOAuth({
       provider: "google",
       options: {
         redirectTo: `${origin}/auth/callback`,

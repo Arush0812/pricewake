@@ -1,7 +1,7 @@
 import { updateSession } from "@/utils/supabase/middleware";
 
 export async function proxy(request) {
-  return await updateSession(request);
+  if (process.env.NEXT_PUBLIC_SUPABASE_URL) return updateSession(request);
 }
 
 export const config = {

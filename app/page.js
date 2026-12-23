@@ -7,10 +7,10 @@ import AuthButton from "@/components/AuthButton";
 import Image from "next/image";
 
 export default async function Home() {
-  const supabase = await createClient();
+  const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL ? await createClient() : null;
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = supabase ? await supabase.auth.getUser() : {data:{user:null}};
 
   const products = user ? await getProducts() : [];
 

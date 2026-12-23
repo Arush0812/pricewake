@@ -12,10 +12,18 @@ export async function POST(request) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
+    if (
+      !process.env.SUPABASE_SERVICE_ROLE_KEY ||
+      !process.env.FIRECRAWL_API_KEY
+    )
+      return NextResponse.json(
+        { error: "Service unavailable" },
+        { status: 503 },
+      );
     // Use service role to bypass RLS
     const supabase = createClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL,
-      process.env.SUPABASE_SERVICE_ROLE_KEY
+      process.env.SUPABASE_SERVICE_ROLE_KEY,
     );
 
     const { data: products, error: productsError } = await supabase
@@ -38,7 +46,10 @@ export async function POST(request) {
       try {
         const productData = await scrapeProduct(product.url);
 
-        if (!productData.currentPrice) {
+        if (
+          !productData.currentPrice ||
+          productData.currencyCode !== product.currency
+        ) {
           results.failed++;
           continue;
         }
@@ -46,7 +57,7 @@ export async function POST(request) {
         const newPrice = parseFloat(productData.currentPrice);
         const oldPrice = parseFloat(product.current_price);
 
-        await supabase
+        const saved = await supabase
           .from("products")
           .update({
             current_price: newPrice,
@@ -55,15 +66,13 @@ export async function POST(request) {
             image_url: productData.productImageUrl || product.image_url,
             updated_at: new Date().toISOString(),
           })
-          .eq("id", product.id);
+          .eq("id", product.id)
+          .eq("updated_at", product.updated_at)
+          .select("id")
+          .single();
+        if (saved.error) throw saved.error;
 
         if (oldPrice !== newPrice) {
-          await supabase.from("price_history").insert({
-            product_id: product.id,
-            price: newPrice,
-            currency: productData.currencyCode || product.currency,
-          });
-
           results.priceChanges++;
 
           if (newPrice < oldPrice) {
@@ -76,7 +85,7 @@ export async function POST(request) {
                 user.email,
                 product,
                 oldPrice,
-                newPrice
+                newPrice,
               );
 
               if (emailResult.success) {
