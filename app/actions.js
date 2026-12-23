@@ -2,9 +2,21 @@
 
 import { createClient } from "@/utils/supabase/server";
 import { scrapeProduct, productUrl } from "@/lib/firecrawl";
+import { record } from "@/lib/watch.mjs";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
+function manualPrice(formData) {
+  const [item] = record([], formData);
+  if (!/^[A-Z]{3}$/.test(item.currency) || item.name.length > 100)
+    throw Error("Invalid product");
+  return {
+    productName: item.name,
+    currentPrice: item.current_price,
+    currencyCode: item.currency,
+    productImageUrl: item.image_url,
+  };
+}
 export async function addProduct(formData) {
   let url;
   try {
@@ -27,11 +39,11 @@ export async function addProduct(formData) {
       return { error: "Not authenticated" };
     }
 
-    // Scrape product data with Firecrawl
-    const productData = await scrapeProduct(url);
+    const productData = process.env.FIRECRAWL_API_KEY
+      ? await scrapeProduct(url)
+      : manualPrice(formData);
 
     if (!productData.productName || !productData.currentPrice) {
-      console.log(productData, "productData");
       return { error: "Could not extract product information from this URL" };
     }
 

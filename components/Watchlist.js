@@ -29,7 +29,7 @@ import {
 import { toast } from "sonner";
 import { addProduct, deleteProduct } from "@/app/actions";
 import AuthButton from "./AuthButton";
-import AuthModal from "./AuthModal";
+
 import { key, samples, record, delta, money } from "@/lib/watch.mjs";
 const Trend = dynamic(() => import("./Trend"), {
   ssr: false,
@@ -47,7 +47,13 @@ const snapshot = () => {
   }
 };
 const server = () => null;
-export default function Watchlist({ cloud, signedIn, products }) {
+export default function Watchlist({
+  allowLogin,
+  automatic,
+  signedIn,
+  products,
+}) {
+  const cloud = signedIn;
   const raw = useSyncExternalStore(subscribe, snapshot, server);
   const [demo] = useState(samples);
   const [showExamples, setExamples] = useState(true);
@@ -74,7 +80,7 @@ export default function Watchlist({ cloud, signedIn, products }) {
     open(type);
   }
   function edit(item = null) {
-    dialog(cloud && !signedIn ? "auth" : "edit", item);
+    dialog("edit", item);
   }
   function persist(next) {
     localStorage.setItem(key, JSON.stringify(next));
@@ -125,7 +131,7 @@ export default function Watchlist({ cloud, signedIn, products }) {
               <Info size={17} />
               How it works
             </button>
-            {cloud ? (
+            {allowLogin ? (
               <AuthButton user={signedIn} />
             ) : (
               <span className="local">
@@ -262,9 +268,9 @@ export default function Watchlist({ cloud, signedIn, products }) {
                       <>
                         <button
                           onClick={() => edit(item)}
-                          title={cloud ? "Refresh price" : "Record price"}
+                          title={automatic ? "Refresh price" : "Record price"}
                         >
-                          {cloud ? <RefreshCw /> : <PenLine />}
+                          {automatic ? <RefreshCw /> : <PenLine />}
                         </button>
                         <a
                           href={item.url}
@@ -324,11 +330,8 @@ export default function Watchlist({ cloud, signedIn, products }) {
           )}
         </footer>
       </main>
-      {cloud && (
-        <AuthModal isOpen={modal === "auth"} onClose={() => open("")} />
-      )}
       <Dialog
-        open={!!modal && modal !== "auth"}
+        open={!!modal}
         onOpenChange={(v) => {
           if (!v && !busy) open("");
         }}
@@ -350,14 +353,16 @@ export default function Watchlist({ cloud, signedIn, products }) {
                 ? "This also removes the price history for " +
                   target?.name +
                   "."
-                : cloud
+                : automatic
                   ? "Pricewake will look up the current selling price."
-                  : "Enter a price from the store. Your list stays in this browser."}
+                  : cloud
+                    ? "Enter the price to save it in your account."
+                    : "Enter a price from the store. Your list stays in this browser."}
           </DialogDescription>
           {modal === "help" ? (
             <p>
               {cloud
-                ? "Sign in with Google to track products. Refresh a price using the circular arrow. Scheduled checks can send email when prices fall."
+                ? "Your list is saved to your account. Use the edit or refresh button to record another price."
                 : "Add a product to replace the samples. Use the pencil to log a new price. Clearing site data erases your list. Local mode has no email or automatic updates."}
             </p>
           ) : (
@@ -375,7 +380,7 @@ export default function Watchlist({ cloud, signedIn, products }) {
                       placeholder="https://store.com/product"
                     />
                   </label>
-                  {!cloud && (
+                  {!automatic && (
                     <>
                       <label>
                         Product name
@@ -441,7 +446,7 @@ export default function Watchlist({ cloud, signedIn, products }) {
                   ? "Working…"
                   : modal === "remove"
                     ? "Remove product"
-                    : cloud
+                    : automatic
                       ? "Check price"
                       : "Save price"}
               </button>

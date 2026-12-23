@@ -39,7 +39,7 @@ New products use a rotating 3D display with the supplied or extracted image. Whe
 
 ## Configuration and deployment
 
-Local mode needs no variables. For cloud mode follow the [step-by-step setup guide](docs/SETUP.md) and use [.env.example](.env.example). The Supabase URL and public key switch on cloud mode. The service key, Firecrawl key, Resend key, sender, cron secret and application URL configure backend services. Keep secret values in .env.local or in the host's environment settings.
+Local mode needs no variables. For cloud mode follow the [step-by-step setup guide](docs/SETUP.md) and use [.env.example](.env.example). The Supabase URL and public key connect the database. Guest lists stay local. The Google sign-in button appears when Google is enabled in Supabase. Signed-in users can record prices manually until Firecrawl is configured. The service key, Firecrawl key, Resend key, sender, cron secret and application URL configure backend services. Keep secret values in .env.local or in the host's environment settings.
 
 Pricewake runs on Vercel. The project includes a daily schedule and a Webpack production build for Windows compatibility.
 
