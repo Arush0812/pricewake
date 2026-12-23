@@ -20,7 +20,7 @@ Open [the local dashboard](http://127.0.0.1:3000). To use Codex directly, open t
 Use the moon or sun in the header to change themes. The initial theme follows your device. Your choice is remembered on this browser. Hover over a product in the history panel to turn it.
 
 1. Select a sample product to change the chart. Samples are fictional.
-2. Choose **Add product**, enter a product URL, name, currency and price, and save. Your own list replaces the samples.
+2. Choose **Add product**, enter a product URL, name, currency and price, and save. Optionally add an HTTPS image link. Your own list replaces the samples.
 3. Select the pencil and record a new price. Reload the page to verify persistence.
 4. Use the store link to compare a listing. Removing a product also removes its price history.
 
@@ -33,13 +33,13 @@ Use the moon or sun in the header to change themes. The initial theme follows yo
 
 ## Product visuals
 
-The sample headphones, watch, camera and generic parcel are original Three.js models. The browser loads the renderer asynchronously and draws only while the view changes. With reduced motion enabled or WebGL unavailable, the dashboard keeps the matching still image. Run `node tests/render-models.mjs` with local mode running to check interaction in Chrome. Add `--save` to regenerate the stills.
+New products use a rotating 3D display with the supplied or extracted image. When an image is unavailable, name matching selects an original Three.js category model for watches, headphones and cameras. Other items get a personalized 3D box showing their name and store. These previews illustrate the listing and do not reconstruct exact geometry from a photo. The browser loads the renderer asynchronously and draws only while the view changes. With reduced motion enabled or WebGL unavailable, the dashboard keeps the matching still image. Run `node tests/render-models.mjs` with local mode running to check interaction in Chrome. Add `--save` to regenerate the stills.
 
 ## Configuration and deployment
 
 Local mode needs no variables. For cloud mode follow the [step-by-step setup guide](docs/SETUP.md) and use [.env.example](.env.example). The Supabase URL and public key switch on cloud mode. The service key, Firecrawl key, Resend key, sender, cron secret and application URL configure backend services. Keep secret values in .env.local or in the host's environment settings.
 
-The intended host is Vercel. The project includes a daily schedule and a Webpack production build for Windows compatibility. There is no public deployment yet.
+The intended host is Vercel. The project includes a daily schedule and a Webpack production build for Windows compatibility. [Public source repository](https://github.com/Arush0812/pricewake).
 
 ## Verification
 
@@ -58,4 +58,4 @@ Local tests do not exercise real OAuth, Firecrawl, Resend or hosted scheduling. 
 
 Arush Srivastava ([Arush0812](https://github.com/Arush0812)) adapted [RoadsideCoder's DealDrop](https://github.com/piyush-eon/smart-product-price-tracker) with Codex assistance. The original included the Next.js app, Google login, price extraction, product tracking, charts and email flow. See the [original tutorial](https://youtu.be/HakXg-hFZ_c).
 
-This adaptation adds the Pricewake interface, local watchlists, comparison filters, transactional price history, migration tests, browser automation and deployment configuration. The supplied README identifies MIT licensing but the archive contained no LICENSE file. Confirm the original notice before public redistribution.
+This adaptation adds the Pricewake interface, local watchlists, comparison filters, transactional price history, migration tests, browser automation and deployment configuration. The supplied README identifies MIT licensing but the archive contained no LICENSE file. The original attribution is preserved here and in the initial import.

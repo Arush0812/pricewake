@@ -865,3 +865,104 @@ footer.row {
 .tiles article {
   min-width: 0;
 }
+.display-case {
+  container-type: inline-size;
+  cursor: grab;
+}
+.pack {
+  position: relative;
+  width: 61%;
+  height: 74%;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt, -12deg)) rotateY(var(--turn, -25deg))
+    rotateZ(-5deg);
+  transition: transform 0.18s ease-out;
+  pointer-events: none;
+}
+.cover,
+.spine,
+.lid {
+  position: absolute;
+  background: hsl(var(--hue) 56% 43%);
+  border: 1px solid #ffffff42;
+  border-radius: 3px;
+}
+.cover {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6%;
+  background: linear-gradient(
+    145deg,
+    hsl(var(--hue) 78% 57%),
+    hsl(var(--hue) 69% 30%)
+  );
+  overflow: hidden;
+  padding-bottom: 20%;
+}
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: white;
+}
+.cover strong {
+  font-size: 8cqw;
+  text-align: center;
+  max-width: 90%;
+  overflow-wrap: anywhere;
+  line-height: 1.15;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cover span {
+  font-weight: 600;
+  position: absolute;
+  bottom: 4%;
+  font-size: 5cqw;
+  max-width: 86%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.spine {
+  width: 35%;
+  height: 100%;
+  left: 100%;
+  transform-origin: left;
+  transform: rotateY(90deg);
+  background: linear-gradient(
+    130deg,
+    hsl(var(--hue) 68% 35%),
+    hsl(var(--hue) 67% 18%)
+  );
+}
+.lid {
+  bottom: 100%;
+  width: 100%;
+  height: 29%;
+  transform-origin: bottom;
+  transform: rotateX(90deg);
+  background: hsl(var(--hue) 85% 76%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pack {
+    transform: rotateX(-10deg) rotateY(-20deg);
+  }
+}
+.spine.left {
+  left: auto;
+  right: 100%;
+  transform-origin: right;
+  transform: rotateY(-90deg);
+}
+.lid.bottom {
+  bottom: auto;
+  top: 100%;
+  transform-origin: top;
+  transform: rotateX(-90deg);
+}

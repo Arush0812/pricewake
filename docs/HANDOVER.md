@@ -4,7 +4,7 @@
 
 Open http://127.0.0.1:3000. Check the sample watchlist, select the camera and choose Dropped. Add a real product with a manual price, record a second price using the pencil, then refresh. The current browser owns the local data. No external service receives local entries.
 
-The production Webpack build was exercised locally. The server used for that test had no cloud credentials. No public URL or published repository is claimed. See [service setup](SETUP.md) for the remaining steps.
+The production Webpack build was exercised locally. The server used for that test had no cloud credentials. The public repository is [Arush0812/pricewake](https://github.com/Arush0812/pricewake). See [service setup](SETUP.md) for the remaining steps.
 
 ## Design and engineering decisions
 

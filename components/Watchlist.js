@@ -1,7 +1,7 @@
 "use client";
 import { useState, useSyncExternalStore } from "react";
 import ThemeSwitch from "./ThemeSwitch";
-import ProductScene from "./ProductScene";
+import Preview, { Thumbnail } from "./Preview";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import {
@@ -155,7 +155,7 @@ export default function Watchlist({ cloud, signedIn, products }) {
         </div>
         {focus && (
           <section className="insight">
-            <ProductScene model={focus.icon || "parcel"} />
+            <Preview key={focus.id} item={focus} />
             <div className="summary">
               <div className="eyebrow">
                 <ChartSpline size={18} /> Price history{" "}
@@ -236,20 +236,7 @@ export default function Watchlist({ cloud, signedIn, products }) {
                     }}
                     aria-pressed={focus === item}
                   >
-                    <span className={"art " + (item.icon || "")}>
-                      {item.image_url || item.icon ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={
-                            item.image_url || "/models/" + item.icon + ".png"
-                          }
-                          referrerPolicy="no-referrer"
-                          alt=""
-                        />
-                      ) : (
-                        <Package size={30} />
-                      )}
-                    </span>
+                    <Thumbnail item={item} />
                     <span className="title">
                       {item.name}
                       <small>{new URL(item.url).hostname}</small>
@@ -397,6 +384,15 @@ export default function Watchlist({ cloud, signedIn, products }) {
                           name="name"
                           maxLength={100}
                           defaultValue={target?.name}
+                        />
+                      </label>
+                      <label>
+                        Product image URL (optional)
+                        <input
+                          type="url"
+                          name="image"
+                          placeholder="https://store.com/photo.jpg"
+                          defaultValue={target?.image_url || ""}
                         />
                       </label>
                       <div className="row">

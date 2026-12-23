@@ -27,6 +27,7 @@ try {
             {
               id: "test",
               name: "Item",
+              icon: "parcel",
               url: "https://example.org",
               current_price: 20,
               currency: "USD",

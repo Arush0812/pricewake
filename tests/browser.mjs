@@ -72,6 +72,9 @@ try {
     await page.locator("form input").first().blur();
     await snap("form");
     await click("Save price");
+    await page
+      .locator('.sculpture[style*="watch.png"]')
+      .waitFor({ timeout: 5000 });
     await page.getByTitle("Record price").click({ timeout: 5000 });
     await page.locator("[name=price]").fill("1500");
     await click("Save price");

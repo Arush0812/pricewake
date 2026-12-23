@@ -1,0 +1,10 @@
+.env*
+.git
+.next
+node_modules
+docs
+tests
+test-results*
+*.log
+supabase
+AGENTS.md
