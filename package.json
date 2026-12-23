@@ -1,12 +1,14 @@
 {
-  "name": "product-price-tracker",
+  "name": "pricewake",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node tests/database.mjs",
+    "test:browser": "node tests/browser.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.15",
