@@ -354,7 +354,7 @@ export default function Watchlist({
                   target?.name +
                   "."
                 : automatic
-                  ? "Pricewake will look up the current selling price."
+                  ? "Use a public product link without personal details. Firecrawl checks the listing now and daily while you track it."
                   : cloud
                     ? "Enter the price to save it in your account."
                     : "Enter a price from the store. Your list stays in this browser."}
@@ -362,7 +362,7 @@ export default function Watchlist({
           {modal === "help" ? (
             <p>
               {cloud
-                ? "Your list is saved to your account. Use the edit or refresh button to record another price."
+                ? "Your list is saved to your account. Select Dropped to see products with a lower price than the previous observation."
                 : "Add a product to replace the samples. Use the pencil to log a new price. Clearing site data erases your list. Local mode has no email or automatic updates."}
             </p>
           ) : (

@@ -31,7 +31,7 @@ Use the moon or sun in the header to change themes. The initial theme follows yo
 - **Next.js 16 and React 19** render the page, handle server actions and serve the OAuth callback and scheduled check route. Tailwind CSS, Radix Dialog, Lucide and Recharts power the interface. The chart loads on demand in the browser.
 - **Local mode** reads a browser-specific list from localStorage with React's useSyncExternalStore. Manual observations work without accounts. Clearing site data deletes the list.
 - **Cloud mode** uses Google via Supabase Auth. The proxy refreshes sessions. Server actions use the signed-in client to query Postgres. The unique user and URL pair supports updates. Row-level security isolates accounts. A database trigger saves observations in the same transaction as price changes.
-- **Extraction and alerts** use Firecrawl structured output and Resend. The scheduled route checks a bearer secret before using server credentials. It rejects currency mismatches and uses the previous update timestamp to avoid overwriting a concurrent edit. Email delivery is best effort. The current sequential loop suits a small watchlist and needs batching and retries for larger deployments.
+- **Extraction and alerts** use Firecrawl structured output and Resend. The scheduled route checks a bearer secret before using server credentials. It rejects currency mismatches and uses the previous update timestamp to avoid overwriting a concurrent edit. The live site shows price changes in the Dropped filter. Email is optional and skipped unless both Resend variables are configured. The current sequential loop suits a small watchlist and needs batching and retries for larger deployments.
 
 ## Product visuals
 

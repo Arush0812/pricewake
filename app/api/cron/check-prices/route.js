@@ -34,7 +34,11 @@ export async function POST(request) {
 
     console.log(`Found ${products.length} products to check`);
 
+    const emailEnabled = Boolean(
+      process.env.RESEND_API_KEY && process.env.RESEND_FROM_EMAIL,
+    );
     const results = {
+      emailEnabled,
       total: products.length,
       updated: 0,
       failed: 0,
@@ -75,7 +79,7 @@ export async function POST(request) {
         if (oldPrice !== newPrice) {
           results.priceChanges++;
 
-          if (newPrice < oldPrice) {
+          if (emailEnabled && newPrice < oldPrice) {
             const {
               data: { user },
             } = await supabase.auth.admin.getUserById(product.user_id);
