@@ -317,7 +317,7 @@ article.chosen {
 .actions a:hover,
 footer button,
 .filters button:hover,
-.tools button:hover,
+.tools .help:hover,
 .blank button {
   color: #264ad1;
 }

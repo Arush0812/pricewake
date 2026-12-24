@@ -26,7 +26,7 @@ export default function AuthButton({ user }) {
         onClick={() => setShowAuthModal(true)}
         variant="default"
         size="sm"
-        className="bg-blue-600 hover:bg-blue-700 hover:text-white gap-2"
+        className="bg-blue-600 text-white hover:bg-blue-700 gap-2"
       >
         <LogIn className="w-4 h-4" />
         Sign In
