@@ -39,9 +39,20 @@ export async function addProduct(formData) {
       return { error: "Not authenticated" };
     }
 
-    const productData = process.env.FIRECRAWL_API_KEY
-      ? await scrapeProduct(url)
-      : manualPrice(formData);
+    const automatic =
+      process.env.FIRECRAWL_API_KEY && formData.get("mode") !== "manual";
+    let productData;
+    try {
+      productData = automatic
+        ? await scrapeProduct(url)
+        : manualPrice(formData);
+    } catch {
+      return {
+        error: automatic
+          ? "Could not verify the selling price. Retry or enter it manually."
+          : "Check the product name, price and image URL.",
+      };
+    }
 
     if (!productData.productName || !productData.currentPrice) {
       return { error: "Could not extract product information from this URL" };

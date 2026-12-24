@@ -62,6 +62,8 @@ export default function Watchlist({
   const [filter, setFilter] = useState("All");
   const [modal, open] = useState("");
   const [target, setTarget] = useState(null);
+  const [manual, setManual] = useState(false);
+  const lookup = automatic && !manual;
   const [busy, pending] = useState(false);
   const [error, fail] = useState("");
   const saved = cloud ? products : JSON.parse(raw || "[]");
@@ -75,6 +77,7 @@ export default function Watchlist({
   );
   const focus = visible.find((i) => i.id === selected) || visible[0];
   function dialog(type, item = null) {
+    setManual(false);
     setTarget(item);
     fail("");
     open(type);
@@ -90,6 +93,7 @@ export default function Watchlist({
   async function submit(e) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
+    if (manual) form.set("mode", "manual");
     pending(true);
     fail("");
     try {
@@ -353,8 +357,8 @@ export default function Watchlist({
                 ? "This also removes the price history for " +
                   target?.name +
                   "."
-                : automatic
-                  ? "Use a public product link without personal details. Firecrawl checks the listing now and daily while you track it."
+                : lookup
+                  ? "Use a public product link without personal details. We check the listing now and daily while you track it."
                   : cloud
                     ? "Enter the price to save it in your account."
                     : "Enter a price from the store. Your list stays in this browser."}
@@ -380,7 +384,20 @@ export default function Watchlist({
                       placeholder="https://store.com/product"
                     />
                   </label>
-                  {!automatic && (
+                  {automatic && (
+                    <button
+                      type="button"
+                      className="text-blue-600 dark:text-blue-300 text-sm"
+                      disabled={busy}
+                      onClick={() => {
+                        setManual(!manual);
+                        fail("");
+                      }}
+                    >
+                      {manual ? "Use automatic lookup" : "Enter price manually"}
+                    </button>
+                  )}
+                  {!lookup && (
                     <>
                       <label>
                         Product name
@@ -446,7 +463,7 @@ export default function Watchlist({
                   ? "Working…"
                   : modal === "remove"
                     ? "Remove product"
-                    : automatic
+                    : lookup
                       ? "Check price"
                       : "Save price"}
               </button>

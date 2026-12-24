@@ -7,7 +7,7 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
-    "test": "node tests/watch.mjs && node tests/database.mjs",
+    "test": "node tests/watch.mjs && node tests/flipkart.mjs && node tests/database.mjs",
     "test:browser": "node tests/browser.mjs",
     "typecheck": "tsc --noEmit --allowJs --checkJs --skipLibCheck --target es2022 --moduleResolution bundler --module esnext --types node lib/watch.mjs lib/firecrawl.js"
   },
